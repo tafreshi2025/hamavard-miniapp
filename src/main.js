@@ -96,11 +96,17 @@ if (tg) {
 
 // Secure Telegram authentication
 async function authenticateTelegram() {
-  if (!tg || !tg.initData) {
+  const welcomeText = document.querySelector('.welcome p');
+
+  if (!tg) {
+    welcomeText.textContent = 'Telegram WebApp بارگذاری نشده است.';
     return;
   }
 
-  const welcomeText = document.querySelector('.welcome p');
+  if (!tg.initData) {
+    welcomeText.textContent = 'اطلاعات ورود تلگرام دریافت نشده است.';
+    return;
+  }
 
   try {
     const response = await fetch('/api/auth', {
@@ -132,3 +138,7 @@ async function authenticateTelegram() {
 }
 
 authenticateTelegram();
+
+console.log("Telegram WebApp:", Boolean(window.Telegram?.WebApp));
+console.log("Telegram initData:", Boolean(window.Telegram?.WebApp?.initData));
+console.log("Telegram user:", window.Telegram?.WebApp?.initDataUnsafe?.user);
