@@ -1,0 +1,95 @@
+import './style.css'
+
+document.querySelector('#app').innerHTML = `
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo">H</div>
+      <div><h1>هماورد</h1><small>HAMAVARD</small></div>
+    </div>
+    <button class="lang" id="lang">EN</button>
+  </header>
+
+  <section class="welcome">
+    <span class="eyebrow">ARE YOU READY?</span>
+    <h2>آماده‌ای<br>قهرمان باشی؟</h2>
+    <p>مهارتت را به چالش بکش و در رقابت بدرخش.</p>
+    <div class="trophy">🏆</div>
+  </section>
+
+  <section class="stats">
+    <div><small>رتبه شما</small><strong>--</strong></div>
+    <div><small>امتیاز</small><strong>۰</strong></div>
+    <div><small>مسابقات</small><strong>۰</strong></div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><h3>مسابقات</h3><span>چالش‌های هماورد</span></div>
+    <div class="contest">
+      <div class="contest-icon">🧠</div>
+      <div class="contest-info"><b>چالش هوش و اطلاعات</b><small>۵ مرحله رقابتی · زمان‌دار</small></div>
+      <span class="status">به‌زودی</span>
+    </div>
+    <div class="contest">
+      <div class="contest-icon">⚡</div>
+      <div class="contest-info"><b>چالش سرعت و تمرکز</b><small>مهارت، دقت و سرعت</small></div>
+      <span class="status">به‌زودی</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><h3>مسیر قهرمانی</h3></div>
+    <div class="levels">
+      <div>①<small>آمادگی</small></div>
+      <div>②<small>رقابت</small></div>
+      <div>③<small>فینال</small></div>
+      <div>🏆<small>قهرمانی</small></div>
+    </div>
+  </section>
+
+  <nav class="bottom">
+    <button class="active" data-page="home">⌂<small>خانه</small></button>
+    <button data-page="contests">🏆<small>مسابقات</small></button>
+    <button data-page="rank">🥇<small>رتبه‌بندی</small></button>
+    <button data-page="wallet">💰<small>کیف پول</small></button>
+    <button data-page="profile">👤<small>پروفایل</small></button>
+  </nav>
+</div>
+`
+
+const pages = {
+  home: ['خانه هماورد', 'به محیط رقابت خوش آمدی.'],
+  contests: ['مسابقات', 'مسابقات هماورد در حال آماده‌سازی هستند.'],
+  rank: ['رتبه‌بندی', 'جدول رتبه‌بندی پس از برگزاری مسابقات نمایش داده می‌شود.'],
+  wallet: ['کیف پول', 'سیستم مالی هنوز راه‌اندازی نشده است.'],
+  profile: ['پروفایل', 'اطلاعات حساب کاربری شما در این بخش قرار می‌گیرد.']
+}
+
+document.querySelectorAll('.bottom button').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.bottom button').forEach(b => b.classList.remove('active'))
+    button.classList.add('active')
+    const page = pages[button.dataset.page]
+    if (button.dataset.page === 'home') {
+      document.querySelector('.welcome h2').innerHTML = 'آماده‌ای<br>قهرمان باشی؟'
+      document.querySelector('.welcome p').textContent = 'مهارتت را به چالش بکش و در رقابت بدرخش.'
+    } else {
+      document.querySelector('.welcome h2').textContent = page[0]
+      document.querySelector('.welcome p').textContent = page[1]
+    }
+  })
+})
+
+document.querySelector('#lang').addEventListener('click', () => {
+  alert('نسخه انگلیسی در مرحله آماده‌سازی است.')
+})
+
+// Telegram Mini App initialization
+const tg = window.Telegram?.WebApp
+
+if (tg) {
+  tg.ready()
+  tg.expand()
+  tg.setHeaderColor('#0b1018')
+  tg.setBackgroundColor('#0b1018')
+}
