@@ -93,3 +93,42 @@ if (tg) {
   tg.setHeaderColor('#0b1018')
   tg.setBackgroundColor('#0b1018')
 }
+
+// Secure Telegram authentication
+async function authenticateTelegram() {
+  if (!tg || !tg.initData) {
+    return;
+  }
+
+  const welcomeText = document.querySelector('.welcome p');
+
+  try {
+    const response = await fetch('/api/auth', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        initData: tg.initData
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      welcomeText.textContent = 'تأیید هویت انجام نشد. دوباره وارد شوید.';
+      return;
+    }
+
+    const name = result.user.first_name;
+
+    welcomeText.textContent = name
+      ? `خوش آمدی ${name}؛ به هماورد خوش آمدی.`
+      : 'هویت تلگرامی شما تأیید شد.';
+
+  } catch (error) {
+    welcomeText.textContent = 'ارتباط با سرور برقرار نشد.';
+  }
+}
+
+authenticateTelegram();
