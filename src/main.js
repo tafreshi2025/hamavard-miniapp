@@ -126,11 +126,17 @@ async function authenticateTelegram() {
       return;
     }
 
-    const name = result.user.first_name;
+    const user = result.user;
 
-    welcomeText.textContent = name
-      ? `خوش آمدی ${name}؛ به هماورد خوش آمدی.`
-      : 'هویت تلگرامی شما تأیید شد.';
+    welcomeText.innerHTML = `
+      <div style="line-height:2.2">
+        <div style="color:#d4af37;font-weight:bold">● هویت تلگرام تأیید شد</div>
+        <div>خوش آمدی، ${user.first_name || 'کاربر هماورد'}</div>
+        <div>شناسه تلگرام: ${user.id}</div>
+        <div>نام کاربری: ${user.username ? '@' + user.username : 'ثبت نشده'}</div>
+        <div style="color:#35c98b">وضعیت حساب: فعال</div>
+      </div>
+    `;
 
   } catch (error) {
     welcomeText.textContent = 'ارتباط با سرور برقرار نشد.';
